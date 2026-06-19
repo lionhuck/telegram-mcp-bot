@@ -1,0 +1,20 @@
+{
+  "name": "telegram-mcp-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot with MCP tools and AI orchestration",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.2",
+    "grammy": "^1.43.0",
+    "zod": "^4.4.3"
+  }
+}

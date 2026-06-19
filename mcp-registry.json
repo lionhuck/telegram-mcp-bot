@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "description": "Registro de servidores MCP externos.",
+  "servers": {
+    "csv-sqlite": {
+      "name": "CSV to SQLite",
+      "description": "Importa archivos CSV a SQLite usando bash para parsear",
+      "command": "node",
+      "args": ["../mcp-lab/06-csv-processor/server.js"],
+      "env": {},
+      "enabled": true,
+      "source": "local",
+      "tags": ["csv", "sqlite", "database", "import"]
+    },
+    "calculator": {
+      "name": "Calculadora",
+      "description": "Operaciones matemáticas básicas",
+      "command": "node",
+      "args": ["../mcp-lab/02-calculator/server.js"],
+      "env": {},
+      "enabled": true,
+      "source": "local",
+      "tags": ["math", "calculator"]
+    },
+    "weather": {
+      "name": "Clima",
+      "description": "Consulta de clima global",
+      "command": "node",
+      "args": ["../mcp-lab/03-weather/server.js"],
+      "env": {},
+      "enabled": true,
+      "source": "local",
+      "tags": ["weather", "clima"]
+    },
+    "filesystem": {
+      "name": "Filesystem",
+      "description": "Lectura y escritura de archivos",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {},
+      "enabled": false,
+      "source": "npm:@modelcontextprotocol/server-filesystem"
+    },
+    "sqlite": {
+      "name": "SQLite (externo)",
+      "description": "MCP SQLite externo (ya no necesario, integrado en csv-sqlite)",
+      "command": "npx",
+      "args": ["-y", "mcp-server-sqlite"],
+      "env": {
+        "SQLITE_DB_PATH": "./data/bot.db"
+      },
+      "enabled": false,
+      "source": "npm:mcp-server-sqlite",
+      "tags": ["database", "sql", "sqlite"]
+    },
+    "email": {
+      "name": "Email",
+      "description": "Gestión de emails (deshabilitado para testing)",
+      "command": "uvx",
+      "args": ["mcp-email-server@latest", "stdio"],
+      "env": {},
+      "enabled": false,
+      "source": "pypi:mcp-email-server"
+    }
+  }
+}
