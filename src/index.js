@@ -40,7 +40,7 @@ bot.command("start", (ctx) => {
   
   return ctx.reply(
     "🤖 Bot MCP — AI Unificada\n\n" +
-    "Soy un asistente con una sola IA que puede:\n" +
+    "Soy un asistente IA:\n" +
     "• Consultar clima de ciudades\n" +
     "• Consultas BCRA (créditos, deudas, cheques)\n" +
     "• Cálculos matemáticos\n" +
@@ -118,9 +118,9 @@ bot.on("message:text", async (ctx) => {
     history.push({ role: "user", content: text });
     history.push({ role: "assistant", content: result.response });
     
-    // Mantener solo los últimos 20 mensajes
-    if (history.length > 20) {
-      history.splice(0, history.length - 20);
+    // Mantener solo los últimos 10 mensajes
+    if (history.length > 10) {
+      history.splice(0, history.length - 10);
     }
     conversations.set(chatId, history);
 
